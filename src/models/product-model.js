@@ -19,6 +19,8 @@ const productSchema = new mongoose.Schema({
   images: { type: [String], default: [] },
   description: { type: String },
   quantity: { type: Number, default: 1 },
+  brand: { type: String, required: true },
+  category: { type: String, required: true },
 });
 
 // Product Model

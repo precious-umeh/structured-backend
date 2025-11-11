@@ -3,7 +3,15 @@ import Product from "../models/product-model.js";
 // Add Product
 export async function addProduct(req, res) {
   try {
-    const { name, price, discountedPrice, description, quantity } = req.body;
+    const {
+      name,
+      price,
+      discountedPrice,
+      description,
+      quantity,
+      brand,
+      category,
+    } = req.body;
     const imagesPath = req.files
       ? req.files.map((file) => `/uploads/${file.filename}`)
       : [];
@@ -14,6 +22,8 @@ export async function addProduct(req, res) {
       description,
       quantity,
       images: imagesPath,
+      brand,
+      category,
     });
     const savedProduct = await product.save();
     res
@@ -75,6 +85,8 @@ export async function updateProduct(req, res) {
           description,
           quantity,
           images: imagesPath,
+          brand,
+          category,
         },
       },
       { new: true, runValidators: true }
